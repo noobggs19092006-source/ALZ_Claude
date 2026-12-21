@@ -1,0 +1,24 @@
+# Backend Dependencies - FastAPI ML Inference Server
+# NeuroDetect AI v2.0 - Alzheimer's Detection Clinical Decision Support
+
+# Web Framework
+fastapi>=0.109.0
+uvicorn[standard]>=0.27.0
+python-multipart>=0.0.6
+
+# Deep Learning (CUDA support recommended)
+torch>=2.5.0
+torchvision>=0.20.0
+torchaudio>=2.5.0
+
+# Image Processing
+numpy>=2.0.0
+opencv-python>=4.8.0
+Pillow>=10.0.0
+
+# Utilities
+python-dotenv>=1.0.0
+pydantic>=2.0.0
+
+# Optional: Production deployment
+# gunicorn>=21.0.0

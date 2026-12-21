@@ -1,0 +1,27 @@
+# Python environments (recreate with pip install -r requirements.txt)
+venv/
+.venv/
+alzheimer_env/
+env/
+
+# Model weights and binaries
+checkpoints/
+checkpoints_advanced/
+*.pth
+*.pt
+*.h5
+*.onnx
+*.so
+*.pyd
+*.dll
+*.whl
+
+# Datasets (keep out of git, store on Kaggle or Drive)
+data/
+*.zip
+
+# Secrets and caches
+.env
+__pycache__/
+*.pyc
+node_modules/

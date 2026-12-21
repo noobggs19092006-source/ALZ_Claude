@@ -1,0 +1,111 @@
+# Alzheimer's Disease Detection - Configuration File
+# M-001 fix: Centralized configuration for all hyperparameters
+
+training:
+  # Batch size for training
+  batch_size: 32
+  # Smaller batch for ensemble (3 models require more memory)
+  batch_size_ensemble: 16
+
+  # Learning rate (AdamW optimizer)
+  learning_rate: 1e-4
+  # Lower LR for ensemble fine-tuning
+  learning_rate_ensemble: 5e-5
+
+  # Number of epochs
+  epochs_single: 40
+  epochs_cv: 35
+  epochs_ensemble: 30
+
+  # L2 regularization (weight decay)
+  weight_decay: 1e-4
+
+  # Learning rate scheduler (ReduceLROnPlateau)
+  scheduler_factor: 0.5
+  scheduler_patience_single: 5
+  scheduler_patience_cv: 5
+  scheduler_patience_ensemble: 4
+
+  # Early stopping
+  early_stop_patience: 10
+  min_learning_rate: 1e-7
+
+model:
+  # Number of output classes
+  num_classes: 4
+  # Class names (in order)
+  class_names:
+    - NonDemented
+    - VeryMildDemented
+    - MildDemented
+    - ModerateDemented
+
+  # Input image size
+  img_size: 224
+
+  # Dropout rate (standardized across all models - H-007 fix)
+  dropout_rate: 0.3
+
+  # Random seed for reproducibility (C-001 fix)
+  seed: 42
+
+data:
+  # Data directory
+  data_dir: data/Alzheimer_Fixed
+
+  # Data split ratios
+  train_split: 0.65
+  val_split: 0.15
+  test_split: 0.20
+
+  # Number of workers for data loading
+  num_workers: 4
+
+  # Image normalization (ImageNet stats)
+  normalize_mean: [0.485, 0.456, 0.406]
+  normalize_std: [0.229, 0.224, 0.225]
+
+  # Data augmentation (training only)
+  augmentation:
+    random_horizontal_flip: 0.5
+    random_rotation: 10
+    color_jitter_brightness: 0.2
+    color_jitter_contrast: 0.2
+
+cross_validation:
+  # Number of folds
+  n_folds: 5
+  # Shuffle data before splitting
+  shuffle: true
+  # Random seed for reproducible folds
+  seed: 42
+
+ensemble:
+  # Models to include
+  models:
+    - resnet50
+    - efficientnet_b0
+    - densenet121
+
+  # Use learnable weights (softmax normalized)
+  learnable_weights: true
+
+output:
+  # Checkpoint directories
+  checkpoints_single: checkpoints
+  checkpoints_advanced: checkpoints_advanced
+
+  # Results directories
+  results_single: results
+  results_advanced: results_advanced
+
+  # Save best model
+  save_best_only: true
+
+logging:
+  # Log level
+  level: INFO
+  # Log format
+  format: "%(asctime)s - %(levelname)s - %(message)s"
+  # Save log to file
+  log_file: training.log

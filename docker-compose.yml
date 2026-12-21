@@ -1,0 +1,41 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      # Mount the model checkpoints at runtime — avoids baking 200MB+ into the image
+      - ./checkpoints_advanced:/app/checkpoints_advanced:ro
+      # Mount .env so config is not baked in either
+      - ./backend/.env:/app/backend/.env:ro
+    environment:
+      # Ollama is running on the HOST machine, not inside Docker
+      # host.docker.internal resolves to the host IP on Docker Desktop;
+      # on Linux use the gateway IP (172.17.0.1) if host.docker.internal fails.
+      - OLLAMA_URL=http://host.docker.internal:11434/api/generate
+    extra_hosts:
+      - "host.docker.internal:host-gateway"   # Linux fix for host resolution
+    restart: unless-stopped
+
+    # ── GPU (optional) ─────────────────────────────────────────
+    # Uncomment the block below to enable NVIDIA GPU passthrough.
+    # Requires: NVIDIA Container Toolkit installed on host.
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "5173:80"     # Access at http://localhost:5173 — same URL as dev server
+    depends_on:
+      - backend
+    restart: unless-stopped

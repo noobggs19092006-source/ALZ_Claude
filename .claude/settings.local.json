@@ -1,0 +1,36 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir \"A:\\\\ALZ_Claude\\\\checkpoints_advanced\")",
+      "Bash(python -m py_compile app.py)",
+      "Bash(python -m py_compile clinical_heuristics.py)",
+      "Bash(python -m py_compile main.py)",
+      "Bash(npm create *)",
+      "Bash(npm install *)",
+      "Bash(npx tailwindcss *)",
+      "Bash(node node_modules/tailwindcss/lib/cli.js init -p)",
+      "Bash(npm run *)",
+      "Bash(python -m venv alzheimer_env)",
+      "Bash(.\\\\alzheimer_env\\\\Scripts\\\\python.exe -m pip install --upgrade pip)",
+      "Bash(.\\\\alzheimer_env\\\\Scripts\\\\pip.exe install *)",
+      "Bash(./alzheimer_env/Scripts/python -m pip install --upgrade pip)",
+      "Bash(./alzheimer_env/Scripts/pip install *)",
+      "Bash(./alzheimer_env/Scripts/python -m uvicorn backend.main:app --reload --port 8000)",
+      "Bash(curl -s http://localhost:8000/api/health)",
+      "Bash(npx https://github.com/nextlevelbuilder/ui-ux-pro-max-skill --skill ui-ux-pro-max)",
+      "Bash(chmod +x *)",
+      "Bash(ls -la /media/aryan-k-k/2TB_KK1/ALZ_Claude/*.bat /media/aryan-k-k/2TB_KK1/ALZ_Claude/*.sh)",
+      "Bash(python -m py_compile backend/main.py)",
+      "Bash(python -m py_compile backend/clinical_heuristics.py)",
+      "Bash(python3 -m py_compile backend/main.py)",
+      "Bash(python3 -m py_compile backend/clinical_heuristics.py)",
+      "Bash(grep -E \"\\\\.\\(md|bat|sh\\)$\")",
+      "Bash(dir \"A:\\\\ALZ_Claude\" /s /b)",
+      "Bash(python -c \"import fitz; print\\('PyMuPDF installed:', fitz.__version__\\)\")",
+      "Bash(dir /b /s A:\\\\ALZ_Claude\\\\frontend\\\\public)",
+      "Bash(findstr /i sample)",
+      "Bash(python -c \"import sys; sys.path.insert\\(0, '.'\\); from main import app; print\\('Backend imports OK'\\)\")",
+      "Bash(pip install *)"
+    ]
+  }
+}
